@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- SoC model (ro.soc.model) = share of the resolution : sharpness, in percent. -->
+    <string-array name="soc_profiles" translatable="false">
+        <item>default=75:150</item>
+        <!-- Adreno 650: the pass takes up to 1.4 ms at 1080x2400 and the highest GPU clock. -->
+        <item>SM8250=75:150</item>
+    </string-array>
+</resources>

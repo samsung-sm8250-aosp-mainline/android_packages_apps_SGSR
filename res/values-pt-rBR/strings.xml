@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="search_hint">Buscar apps</string>
+    <string name="filter_games">Jogos</string>
+    <string name="filter_active">Ativados</string>
+    <string name="filter_all">Todos os apps</string>
+    <string name="whole_system">Sistema inteiro</string>
+    <string name="whole_system_off">Só os apps escolhidos abaixo</string>
+    <string name="whole_system_on">Todos os apps, com %1$s</string>
+    <string name="quality_summary">resolução de %1$d%%, nitidez %2$s</string>
+    <string name="app_off">Resolução cheia</string>
+    <string name="app_follows_system">Segue o sistema inteiro</string>
+    <string name="resolution">Resolução</string>
+    <string name="resolution_value">%1$d%% (%2$d × %3$d)</string>
+    <string name="sharpness">Nitidez</string>
+    <string name="sheet_description">O app desenha menos pixels, e o Snapdragon GSR 1 amplia a imagem até o tamanho da tela. Uma resolução menor aumenta os quadros por segundo e economiza bateria.</string>
+    <string name="apply_app">Aplicar e fechar o app</string>
+    <string name="apply_system">Aplicar no sistema inteiro</string>
+    <string name="adjust">Resolução e nitidez</string>
+    <string name="restart_title">Reiniciar o celular?</string>
+    <string name="restart_message">A mudança no sistema inteiro vale depois de reiniciar.</string>
+    <string name="restart_now">Reiniciar</string>
+    <string name="restart_later">Depois</string>
+    <string name="applies_next_start">Vale na próxima vez que %1$s abrir</string>
+    <string name="save_failed">Não foi possível salvar o ajuste</string>
+    <string name="empty">Nenhum app aqui</string>
+</resources>

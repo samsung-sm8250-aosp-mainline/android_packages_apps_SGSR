@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name" translatable="false">SGSR</string>
+    <string name="app_name_long" translatable="false">Snapdragon Game Super Resolution</string>
+    <string name="search_hint">Search apps</string>
+    <string name="filter_games">Games</string>
+    <string name="filter_active">On</string>
+    <string name="filter_all">All apps</string>
+    <string name="whole_system">Whole system</string>
+    <string name="whole_system_off">Only the apps chosen below</string>
+    <string name="whole_system_on">Every app, at %1$s</string>
+    <string name="quality_summary">%1$d%% resolution, sharpness %2$s</string>
+    <string name="app_off">Full resolution</string>
+    <string name="app_follows_system">Follows the whole system</string>
+    <string name="resolution">Resolution</string>
+    <string name="resolution_value">%1$d%% (%2$d × %3$d)</string>
+    <string name="sharpness">Sharpness</string>
+    <string name="sheet_description">The app draws fewer pixels, and Snapdragon GSR 1 enlarges the picture to the screen. A lower resolution raises the frame rate and saves power.</string>
+    <string name="apply_app">Apply and close the app</string>
+    <string name="apply_system">Apply to the whole system</string>
+    <string name="adjust">Resolution and sharpness</string>
+    <string name="restart_title">Restart the phone?</string>
+    <string name="restart_message">The change to the whole system applies after a restart.</string>
+    <string name="restart_now">Restart</string>
+    <string name="restart_later">Later</string>
+    <string name="applies_next_start">Applies the next time %1$s starts</string>
+    <string name="save_failed">The setting could not be saved</string>
+    <string name="empty">No apps here</string>
+</resources>
