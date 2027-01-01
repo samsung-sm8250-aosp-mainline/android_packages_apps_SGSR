@@ -57,9 +57,11 @@ public final class MainActivity extends AppCompatActivity implements AppListAdap
     private final AppListAdapter mAdapter = new AppListAdapter(this);
 
     private Config mConfig;
+    private GameScheduler mScheduler;
     private List<AppListAdapter.App> mApps;
     private EditText mSearch;
     private ChipGroup mFilters;
+    private TextView mSchedulerSummary;
     private TextView mSystemSummary;
     private CompoundButton mSystemSwitch;
 
@@ -69,6 +71,7 @@ public final class MainActivity extends AppCompatActivity implements AppListAdap
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         mConfig = new Config(this);
+        mScheduler = new GameScheduler(this);
 
         RecyclerView list = findViewById(R.id.list);
         list.setLayoutManager(new LinearLayoutManager(this));
@@ -105,6 +108,13 @@ public final class MainActivity extends AppCompatActivity implements AppListAdap
         findViewById(R.id.system_card).setOnClickListener(view -> chooseSystemQuality());
         findViewById(R.id.system_adjust).setOnClickListener(view -> chooseSystemQuality());
         showSystem();
+
+        mSchedulerSummary = findViewById(R.id.scheduler_summary);
+        View schedulerCard = findViewById(R.id.scheduler_card);
+        schedulerCard.setVisibility(mScheduler.isSupported() ? View.VISIBLE : View.GONE);
+        schedulerCard.setOnClickListener(view -> chooseSchedulerMode());
+        findViewById(R.id.scheduler_change).setOnClickListener(view -> chooseSchedulerMode());
+        showScheduler();
 
         mExecutor.execute(() -> {
             List<AppListAdapter.App> apps = loadApps();
@@ -194,8 +204,8 @@ public final class MainActivity extends AppCompatActivity implements AppListAdap
     private void chooseSystemQuality() {
         Quality current = mConfig.getAllApps();
         QualitySheet.show(this, getString(R.string.whole_system), R.string.apply_system,
-                current != null ? current : SocProfile.getDefault(this), this::saveSystem,
-                this::showSystem);
+                current != null ? current : SocProfile.getDefault(this), null,
+                this::saveSystem, this::showSystem);
     }
 
     /** Returns the packages that every other app depends on, which must keep working. */
@@ -228,6 +238,32 @@ public final class MainActivity extends AppCompatActivity implements AppListAdap
         }
     }
 
+    // The CPU scheduler for games
+
+    private void showScheduler() {
+        mSchedulerSummary.setText(switch (mScheduler.getMode()) {
+            case GameScheduler.MODE_GAMES -> R.string.scheduler_games_summary;
+            case GameScheduler.MODE_ALWAYS -> R.string.scheduler_always_summary;
+            default -> R.string.scheduler_off_summary;
+        });
+    }
+
+    private void chooseSchedulerMode() {
+        // In the order of the modes.
+        CharSequence[] modes = {getString(R.string.scheduler_off),
+                getString(R.string.scheduler_games), getString(R.string.scheduler_always)};
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.scheduler)
+                .setSingleChoiceItems(modes, mScheduler.getMode(), (dialog, mode) -> {
+                    save(() -> mScheduler.setMode(mode));
+                    dialog.dismiss();
+                    showScheduler();
+                    showApps();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
     // One app
 
     @Override
@@ -238,6 +274,12 @@ public final class MainActivity extends AppCompatActivity implements AppListAdap
 
     @Override
     public CharSequence getSummary(AppListAdapter.App app) {
+        String summary = getQualitySummary(app);
+        return mScheduler.isPerApp() && mScheduler.isGame(app)
+                ? getString(R.string.summary_with_scheduler, summary) : summary;
+    }
+
+    private String getQualitySummary(AppListAdapter.App app) {
         Quality quality = mConfig.getApp(app.packageName());
         if (quality != null && !quality.isFull()) {
             return describe(quality);
@@ -263,7 +305,12 @@ public final class MainActivity extends AppCompatActivity implements AppListAdap
             Quality all = mConfig.getAllApps();
             current = all != null ? all : SocProfile.getDefault(this);
         }
-        QualitySheet.show(this, app.label(), R.string.apply_app, current,
+        QualitySheet.Toggle scheduler = !mScheduler.isPerApp() ? null
+                : new QualitySheet.Toggle(mScheduler.isGame(app), on -> {
+                    save(() -> mScheduler.setGame(app, on));
+                    mAdapter.update(app);
+                });
+        QualitySheet.show(this, app.label(), R.string.apply_app, current, scheduler,
                 quality -> saveApp(app, quality), () -> {});
     }
 

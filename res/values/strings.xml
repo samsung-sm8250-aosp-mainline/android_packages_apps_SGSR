@@ -29,5 +29,15 @@
     <string name="restart_later">Later</string>
     <string name="applies_next_start">Applies the next time %1$s starts</string>
     <string name="save_failed">The setting could not be saved</string>
+    <string name="scheduler">LAVD scheduler</string>
+    <string name="scheduler_change">Change</string>
+    <string name="scheduler_off">Off</string>
+    <string name="scheduler_games">Only in games</string>
+    <string name="scheduler_always">Always</string>
+    <string name="scheduler_off_summary">Off. It shares the CPU better in games, but uses more power</string>
+    <string name="scheduler_games_summary">Runs while a game is open</string>
+    <string name="scheduler_always_summary">Always on, which uses more power</string>
+    <string name="scheduler_app">Use LAVD while the app is open</string>
+    <string name="summary_with_scheduler">%1$s, with LAVD</string>
     <string name="empty">No apps here</string>
 </resources>

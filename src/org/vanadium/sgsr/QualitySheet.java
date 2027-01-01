@@ -7,8 +7,10 @@ package org.vanadium.sgsr;
 
 import android.content.Context;
 import android.graphics.Point;
+import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.TextView;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
@@ -20,6 +22,9 @@ import java.util.function.Consumer;
 
 /** Asks for the resolution and the sharpness. */
 final class QualitySheet {
+    /** Whether the scheduler for games runs with the app. Applies at once. */
+    record Toggle(boolean on, Consumer<Boolean> onChange) {}
+
     private QualitySheet() {}
 
     static String formatSharpness(int sharpness) {
@@ -27,7 +32,7 @@ final class QualitySheet {
     }
 
     static void show(Context context, CharSequence title, int applyText, Quality initial,
-            Consumer<Quality> onApply, Runnable onCancel) {
+            Toggle scheduler, Consumer<Quality> onApply, Runnable onCancel) {
         BottomSheetDialog dialog = new BottomSheetDialog(context);
         dialog.setContentView(R.layout.sheet_quality);
         dialog.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
@@ -49,6 +54,13 @@ final class QualitySheet {
         TextView sharpnessValue = dialog.findViewById(R.id.sharpness_value);
         setUp(sharpness, Quality.MIN_SHARPNESS, Quality.MAX_SHARPNESS, Quality.SHARPNESS_STEP,
                 quality.sharpness(), QualitySheet::formatSharpness, sharpnessValue);
+
+        CompoundButton toggle = dialog.findViewById(R.id.scheduler);
+        if (scheduler != null) {
+            toggle.setVisibility(View.VISIBLE);
+            toggle.setChecked(scheduler.on());
+            toggle.setOnCheckedChangeListener((view, on) -> scheduler.onChange().accept(on));
+        }
 
         Button apply = dialog.findViewById(R.id.apply);
         apply.setText(applyText);

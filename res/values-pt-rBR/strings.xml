@@ -27,5 +27,15 @@
     <string name="restart_later">Depois</string>
     <string name="applies_next_start">Vale na próxima vez que %1$s abrir</string>
     <string name="save_failed">Não foi possível salvar o ajuste</string>
+    <string name="scheduler">Agendador LAVD</string>
+    <string name="scheduler_change">Mudar</string>
+    <string name="scheduler_off">Desligado</string>
+    <string name="scheduler_games">Só em jogos</string>
+    <string name="scheduler_always">Sempre</string>
+    <string name="scheduler_off_summary">Desligado. Divide melhor a CPU em jogos, mas gasta mais bateria</string>
+    <string name="scheduler_games_summary">Liga enquanto um jogo está aberto</string>
+    <string name="scheduler_always_summary">Sempre ligado, o que gasta mais bateria</string>
+    <string name="scheduler_app">Usar o LAVD com o app aberto</string>
+    <string name="summary_with_scheduler">%1$s, com LAVD</string>
     <string name="empty">Nenhum app aqui</string>
 </resources>

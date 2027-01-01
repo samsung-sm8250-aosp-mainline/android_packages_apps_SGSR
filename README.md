@@ -12,16 +12,29 @@ The app only stores the choices. The work is done by the framework:
 
 Nothing is loaded into the apps.
 
+On devices with a CPU scheduler for games, such as LAVD, the app also chooses
+when it runs: never, while a game is open, or always. Any app can be taken for
+a game. `com.android.server.app.GameSchedulerController` in `frameworks/base`
+does the work.
+
 ## Settings
 
 | Global setting | Value | Read |
 | --- | --- | --- |
 | `upscale_apps` | `package=scale:sharpness,...` | on every change |
 | `upscale_all_apps` | `scale:sharpness;excluded package,...` | at boot |
+| `game_scheduler` | `0` off, `1` only in games, `2` always | on every change |
+| `game_scheduler_apps` | `package=1,package=0,...` | on every change |
 
-Both numbers are percentages. A scale of 100 keeps the full resolution.
+The scale and the sharpness are percentages. A scale of 100 keeps the full resolution.
 
 ## Adding it to a ROM
 
 Add `SGSR` to `PRODUCT_PACKAGES`. The suggested quality for each
 SoC is in `res/values/soc_profiles.xml`.
+
+To offer the scheduler, the device tree needs:
+
+- a service that starts when the property `sys.game_scheduler` is `1`, and stops
+  when it is `0`
+- the feature `org.vanadium.game_scheduler` in a file in `etc/permissions`

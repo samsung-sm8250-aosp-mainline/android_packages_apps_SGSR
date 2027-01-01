@@ -83,6 +83,15 @@
         android:layout_height="wrap_content"
         android:contentDescription="@string/sharpness" />
 
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/scheduler"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/scheduler_app"
+        android:textAppearance="?attr/textAppearanceTitleMedium"
+        android:visibility="gone" />
+
     <com.google.android.material.button.MaterialButton
         style="@style/Widget.Material3.Button"
         android:id="@+id/apply"
