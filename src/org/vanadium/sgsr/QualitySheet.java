@@ -22,7 +22,7 @@ import java.util.function.Consumer;
 
 /** Asks for the resolution and the sharpness. */
 final class QualitySheet {
-    /** Whether the scheduler for games runs with the app. Applies at once. */
+    /** Something else to turn on or off for the app. Applies at once. */
     record Toggle(boolean on, Consumer<Boolean> onChange) {}
 
     private QualitySheet() {}
@@ -32,7 +32,8 @@ final class QualitySheet {
     }
 
     static void show(Context context, CharSequence title, int applyText, Quality initial,
-            Toggle scheduler, Consumer<Quality> onApply, Runnable onCancel) {
+            Toggle scheduler, Toggle frameGeneration, Consumer<Quality> onApply,
+            Runnable onCancel) {
         BottomSheetDialog dialog = new BottomSheetDialog(context);
         dialog.setContentView(R.layout.sheet_quality);
         dialog.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
@@ -55,12 +56,10 @@ final class QualitySheet {
         setUp(sharpness, Quality.MIN_SHARPNESS, Quality.MAX_SHARPNESS, Quality.SHARPNESS_STEP,
                 quality.sharpness(), QualitySheet::formatSharpness, sharpnessValue);
 
-        CompoundButton toggle = dialog.findViewById(R.id.scheduler);
-        if (scheduler != null) {
-            toggle.setVisibility(View.VISIBLE);
-            toggle.setChecked(scheduler.on());
-            toggle.setOnCheckedChangeListener((view, on) -> scheduler.onChange().accept(on));
-        }
+        setUp(dialog.findViewById(R.id.scheduler), scheduler);
+        setUp(dialog.findViewById(R.id.frame_generation), frameGeneration);
+        dialog.findViewById(R.id.frame_generation_description)
+                .setVisibility(frameGeneration != null ? View.VISIBLE : View.GONE);
 
         Button apply = dialog.findViewById(R.id.apply);
         apply.setText(applyText);
@@ -72,6 +71,14 @@ final class QualitySheet {
         });
         dialog.setOnCancelListener(view -> onCancel.run());
         dialog.show();
+    }
+
+    private static void setUp(CompoundButton button, Toggle toggle) {
+        if (toggle != null) {
+            button.setVisibility(View.VISIBLE);
+            button.setChecked(toggle.on());
+            button.setOnCheckedChangeListener((view, on) -> toggle.onChange().accept(on));
+        }
     }
 
     private interface Formatter {

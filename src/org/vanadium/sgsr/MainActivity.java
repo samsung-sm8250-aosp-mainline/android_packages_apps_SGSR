@@ -58,6 +58,7 @@ public final class MainActivity extends AppCompatActivity implements AppListAdap
 
     private Config mConfig;
     private GameScheduler mScheduler;
+    private FrameGeneration mFrameGeneration;
     private List<AppListAdapter.App> mApps;
     private EditText mSearch;
     private ChipGroup mFilters;
@@ -72,6 +73,7 @@ public final class MainActivity extends AppCompatActivity implements AppListAdap
         setContentView(R.layout.activity_main);
         mConfig = new Config(this);
         mScheduler = new GameScheduler(this);
+        mFrameGeneration = new FrameGeneration(this);
 
         RecyclerView list = findViewById(R.id.list);
         list.setLayoutManager(new LinearLayoutManager(this));
@@ -169,7 +171,8 @@ public final class MainActivity extends AppCompatActivity implements AppListAdap
         List<AppListAdapter.App> shown = new ArrayList<>();
         for (AppListAdapter.App app : mApps) {
             boolean matches = filter == R.id.filter_all
-                    || (filter == R.id.filter_games ? app.isGame() : isOn(app));
+                    || (filter == R.id.filter_games ? app.isGame()
+                            : isOn(app) || mFrameGeneration.isOn(app.packageName()));
             if (matches && (app.label().toLowerCase(Locale.getDefault()).contains(query)
                     || app.packageName().contains(query))) {
                 shown.add(app);
@@ -204,7 +207,7 @@ public final class MainActivity extends AppCompatActivity implements AppListAdap
     private void chooseSystemQuality() {
         Quality current = mConfig.getAllApps();
         QualitySheet.show(this, getString(R.string.whole_system), R.string.apply_system,
-                current != null ? current : SocProfile.getDefault(this), null,
+                current != null ? current : SocProfile.getDefault(this), null, null,
                 this::saveSystem, this::showSystem);
     }
 
@@ -275,6 +278,9 @@ public final class MainActivity extends AppCompatActivity implements AppListAdap
     @Override
     public CharSequence getSummary(AppListAdapter.App app) {
         String summary = getQualitySummary(app);
+        if (mFrameGeneration.isOn(app.packageName())) {
+            summary = getString(R.string.summary_with_frame_generation, summary);
+        }
         return mScheduler.isPerApp() && mScheduler.isGame(app)
                 ? getString(R.string.summary_with_scheduler, summary) : summary;
     }
@@ -310,8 +316,13 @@ public final class MainActivity extends AppCompatActivity implements AppListAdap
                     save(() -> mScheduler.setGame(app, on));
                     mAdapter.update(app);
                 });
+        QualitySheet.Toggle frameGeneration = new QualitySheet.Toggle(
+                mFrameGeneration.isOn(app.packageName()), on -> {
+                    save(() -> mFrameGeneration.set(app.packageName(), on));
+                    mAdapter.update(app);
+                });
         QualitySheet.show(this, app.label(), R.string.apply_app, current, scheduler,
-                quality -> saveApp(app, quality), () -> {});
+                frameGeneration, quality -> saveApp(app, quality), () -> {});
     }
 
     private void saveApp(AppListAdapter.App app, Quality quality) {

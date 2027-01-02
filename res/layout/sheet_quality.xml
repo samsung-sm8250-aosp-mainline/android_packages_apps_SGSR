@@ -92,6 +92,24 @@
         android:textAppearance="?attr/textAppearanceTitleMedium"
         android:visibility="gone" />
 
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/frame_generation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/frame_generation"
+        android:textAppearance="?attr/textAppearanceTitleMedium"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/frame_generation_description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/frame_generation_description"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:visibility="gone" />
+
     <com.google.android.material.button.MaterialButton
         style="@style/Widget.Material3.Button"
         android:id="@+id/apply"

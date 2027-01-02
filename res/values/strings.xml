@@ -39,5 +39,8 @@
     <string name="scheduler_always_summary">Always on, which uses more power</string>
     <string name="scheduler_app">Use LAVD while the app is open</string>
     <string name="summary_with_scheduler">%1$s, with LAVD</string>
+    <string name="frame_generation">Frame generation</string>
+    <string name="frame_generation_description">Draws frames between those of the app, up to the refresh rate of the screen. It looks smoother, but responds a little later and uses more power. Best from 30 to 60 fps.</string>
+    <string name="summary_with_frame_generation">%1$s, with frame generation</string>
     <string name="empty">No apps here</string>
 </resources>

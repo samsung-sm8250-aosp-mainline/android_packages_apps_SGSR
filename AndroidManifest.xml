@@ -13,6 +13,10 @@
     <uses-permission android:name="android.permission.FORCE_STOP_PACKAGES" />
     <uses-permission android:name="android.permission.REBOOT" />
 
+    <!-- Generated frames are drawn from a copy of the screen, and shown over it. -->
+    <uses-permission android:name="android.permission.ACCESS_SURFACE_FLINGER" />
+    <uses-permission android:name="android.permission.CAPTURE_VIDEO_OUTPUT" />
+
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
@@ -29,5 +33,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Only for the system, which needs no permission. In a process of its own, as
+             stopping it has to take the frames away at once. -->
+        <service
+            android:name=".FrameGenService"
+            android:exported="false"
+            android:process=":framegen" />
     </application>
 </manifest>

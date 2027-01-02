@@ -38,4 +38,7 @@
     <string name="scheduler_app">Usar o LAVD com o app aberto</string>
     <string name="summary_with_scheduler">%1$s, com LAVD</string>
     <string name="empty">Nenhum app aqui</string>
+    <string name="frame_generation">Geração de quadros</string>
+    <string name="frame_generation_description">Cria quadros entre os do app, até a taxa de atualização da tela. Fica mais fluido, mas responde um pouco depois e gasta mais energia. Melhor de 30 a 60 fps.</string>
+    <string name="summary_with_frame_generation">%1$s, com geração de quadros</string>
 </resources>

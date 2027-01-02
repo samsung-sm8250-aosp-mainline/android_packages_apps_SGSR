@@ -3,6 +3,24 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
+cc_library_shared {
+    name: "libsgsr_framegen",
+    srcs: ["jni/*.cpp"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    shared_libs: [
+        "libEGL",
+        "libGLESv3",
+        "libandroid",
+        "liblog",
+        "libnativewindow",
+    ],
+    sdk_version: "35",
+    stl: "c++_static",
+}
+
 android_app {
     name: "SGSR",
     srcs: ["src/**/*.java"],
@@ -14,6 +32,9 @@ android_app {
         "androidx.recyclerview_recyclerview",
         "com.google.android.material_material",
     ],
+    jni_libs: ["libsgsr_framegen"],
+    jni_uses_sdk_apis: true,
+    use_embedded_native_libs: true,
     platform_apis: true,
     certificate: "platform",
     system_ext_specific: true,
